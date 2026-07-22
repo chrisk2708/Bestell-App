@@ -3,6 +3,7 @@ body {
     align-items: center;
     flex-direction: column;
     width: 100%;
+    min-height: 100dvh;
 }
 
 header {
@@ -49,4 +50,46 @@ header {
             margin-right: 40px;
         }
     }
+}
+
+.main-content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.head-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    
+    .hero {
+        display: flex;
+        height: 508px;
+        width: 100%;
+        max-width: 1440px;
+        object-fit: cover;
+        background-image: url(./assets/img/hero.jpg);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        position: absolute;
+        top: -59px;
+        z-index: -1;
+    }
+
+    .burger-logo {
+        display: flex;
+        align-items: center;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 13px solid rgba(253, 234, 220, 1);
+        left: 50%;
+        transform: translateX(-50%) translateY(33%);
+        bottom: 0;
+        position: absolute;
+        }
 }
