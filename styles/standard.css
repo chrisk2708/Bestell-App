@@ -5,8 +5,25 @@
     position: relative;
 }
 
-htmt {
+body {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+html, body {
+    font-family: "Palanquin";
     font-size: 16px;
+}
+
+.main-content {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100dvh;
 }
 
 button {
