@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./styles/basket.css">
     <link rel="stylesheet" href="./styles/assets.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./assets/icons/favicon.png" type="image/x-icon">
     <title>Bestell-App</title>
 
     <script defer src="./scripts/db.js"></script>
@@ -44,30 +45,59 @@
                     <p>The best of Burgers, Pizza, and Greens, all in one great place.</p>
                 </div>
         </section>
-        <section class="menu-wrapper">
-            <article class="category">
-                <img src="./assets/img/category_burger.png" alt="Menu Logo">
-                <h2>Burger & Sandwiches</h2>
-            </article>
-            <article class="card-wrapper">
-                <div id="menuCard" class="menu-card">
-                    <img src="" alt="">
-                </div>
-            </article>
-            <!-- <article class="category">
-                <img src="./assets/img/category_pizza.png" alt="Menu Logo">
-                <h2>Pizza &nbsp;<span>(30cm)</span></h2>
-            </article>
-            <div id="menuCards" class="menu-cards"></div>
-            <article class="category">
-                <img src="./assets/img/category_salad.png" alt="Menu Logo">
-                <h2>Salad</h2>
-            </article>
-            <div id="menuCards" class="menu-cards"></div> -->
-        </section>
+        <section id="contentWrapper" class="content-wrapper">
+            <section class="menu-wrapper">
+                <article class="category">
+                    <img src="./assets/img/category_burger.png" alt="Menu Logo">
+                    <h2>Burger & Sandwiches</h2>
+                </article>
+                <article class="card-wrapper">
+                    <div id="menuCard" class="menu-card"></div>
+                </article>
 
-        <section class="basket-wrapper">
-            <div class="basket"></div>
+                <article class="category">
+                    <img src="./assets/img/category_pizza.png" alt="Menu Logo">
+                    <h2>Pizza &nbsp;<span>(30cm)</span></h2>
+                </article>
+                <article class="card-wrapper">
+                    <div id="menuCard" class="menu-card"></div>
+                </article>
+
+                <article class="category">
+                    <img src="./assets/img/category_salad.png" alt="Menu Logo">
+                    <h2>Salad</h2>
+                </article>
+                <article class="card-wrapper">
+                    <div id="menuCard" class="menu-card"></div>
+                </article>
+            </section>
+        
+            <section id="basketWrapper" class="basket-wrapper">
+                <div class="basket">
+                    <h3>Your Basket</h3>
+                    <div id="basketCards" class="basket-cards"></div>
+                    <div class="confirm-order">
+                        <table class="costs">
+                            <tr>
+                                <th>Subtotal</th>
+                                <td>36,70 €</td>
+                            </tr>
+                            <tr>
+                                <th>Delivery fee</th>
+                                <td>4,99 €</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="underline"></td>
+                            </tr>
+                            <tr class="total">
+                                <th>Total</th>
+                                <td>41,69 €</td>
+                            </tr>
+                        </table>
+                        <button class="buyNow-btn">Buy Now</button>
+                    </div>
+                </div>
+            </section>
         </section>
     </main>
 
