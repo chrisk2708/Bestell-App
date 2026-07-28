@@ -9,7 +9,7 @@ function calculateBasket() {
     let subtotal = 0;
     let total = 0;
     for (let i = 0; i < basket.length; i++) {
-        subtotal += basket[i].price;
+        subtotal += basket[i].dish.price * basket[i].amount;
     }
     const subtotalRef = document.getElementById("subtotal");
     subtotalRef.innerText = formatPrice(subtotal);

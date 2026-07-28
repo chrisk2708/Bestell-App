@@ -24,7 +24,7 @@ function saveToLocalStorage() {
 }
 
 function renderMenuCategory() {
-    // const renderMenuCardsRef = document.getElementById("menuWrapper");
+    const renderMenuCardsRef = document.getElementById("menuWrapper");
     renderMenuCardsRef.innerHTML = "";
 
     for (let i = 0; i < menu.length; i++) {
@@ -42,13 +42,27 @@ function renderMenuCards(i) {
     return dish;
 }
 
-function addToBasket(i, j) {
-    let dish = menu[i].dishes[j];
-    basket.push(dish);
-
-    saveToLocalStorage();
-    saveBasket();
-    renderBasket();
+function addToBasket(i, j, btn) {
+    const dish = menu[i].dishes[j];
+    let basketDish = basket.find(item => item.dish.name === dish.name);
+    let basketDishIndex = basket.findIndex(item => item.dish.name === dish.name);
+    console.log("btn: " + btn);
+    
+    console.log(basketDishIndex);
+    if (basketDish) {
+        basketDish.amount++;
+        calculateBasket();
+        renderNewValues(basketDishIndex, basketDish, btn);
+        console.log(basketDish);
+    } else {
+        basket.push({dish, amount: 1});
+        console.log(basket);
+        
+        btn.innerText = `Added ${basket[basket.length - 1].amount}`;
+        btn.classList.add("add-to-basket-btn");
+        renderBasket();
+    }
+        saveBasket();
 }
 
 function renderBasket() {
@@ -57,7 +71,10 @@ function renderBasket() {
     basketRef.innerHTML = "";
 
     for (let i = 0; i < basket.length; i++) {
-        basketRef.innerHTML += createBasketItem(basket[i], i);
+        console.log(basket[i].dish.price);
+        const priceOneDish = formatPrice(basket[i].dish.price * basket[i].amount)
+        basketRef.innerHTML += createBasketItem(i, basket[i], priceOneDish);
+        
     }
     basketTableRef.innerHTML = createBasket();
     calculateBasket();
@@ -89,4 +106,35 @@ function deleteDish (i) {
     saveBasket();
     renderBasket();
 }
-// init();
+
+function increaseAmount(index) {
+    basket[index].amount++;
+
+    saveBasket();
+    calculateBasket();
+    renderNewValues(index, basket[index]);
+}
+
+function decreaseAmount(index) {
+    basket[index].amount--;
+
+    if (basket[index].amount === 0) {
+        deleteDish(index);
+    } else {
+        renderNewValues(index, basket[index]);
+    }
+
+    saveBasket();
+    calculateBasket();
+    
+}
+
+function renderNewValues(i, basketDish, btn) {
+    console.log("btn: " + btn);
+    const amountRef = document.getElementById(`basketAmount${i}`);
+    const priceRef = document.getElementById(`priceOneDish${i}`);
+    amountRef.innerText = basketDish.amount;
+    priceRef.innerText = formatPrice(basketDish.dish.price * basketDish.amount);
+    btn.innerText = `Added ${basket[i].amount}`;
+}
+// init()

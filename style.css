@@ -139,18 +139,14 @@ header {
 .menu-wrapper {
     display: flex;
     flex-direction: column;
-    /* width: calc(100% - 350px); */
     width: 100%;
     max-width: 1440px;
-    /* flex: 1; */
-    /* background-color: grey; */
 
     .category {
         display: flex;
         align-items: center;
         background: rgba(231, 108, 31, 1);
         height: 60px;
-        /* margin: 60px 0 25px; */
 
         img {
             display: flex;
@@ -184,7 +180,7 @@ header {
         flex-direction: row;
         justify-content: space-between;
         width: 100%;
-        max-width: 800px;
+        max-width: 720px;
         height: 140px;
         padding: 10px;
         border-radius: 12px;
@@ -241,6 +237,25 @@ header {
             padding: 5px 8px;
             width: 115px;
             height: 30px;
+            
+        }
+
+        .add-to-basket:hover {
+            color: rgba(231, 108, 31, 1);
+        }
+
+        .add-to-basket-btn {
+            background: rgba(255, 255, 255, 1);
+            color: rgba(231, 108, 31, 1);
+            /* font-family: "Palanquin";
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 120%;
+            border: none;
+            border-radius: 20px;
+            padding: 5px 8px;
+            width: 75px;
+            height: 30px; */
         }
     }
 }
@@ -248,17 +263,36 @@ header {
 .basket-wrapper {
     display: flex;
     height: 100%;
-    width: 400px;
+    width: 430px;
     min-height: 100dvh;
     position: absolute;
     right: 0;
 }
 
+.basket-cards::-webkit-scrollbar {
+    width: var(--sb-size);
+}
+
+.basket-cards::-webkit-scrollbar-track {
+    background: var(--sb-track-color);
+    border-radius: 30px;
+}
+
+.basket-cards::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb-color);
+    border-radius: 30px;
+    border: 2px solid rgba(54, 53, 52, 1);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .basket-cards {
+        scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    }
+}
+
 .basket {
     width: 100%;
     height: fit-content;
-    /* flex-grow: 1; */
-    /* min-height: 60dvh; */
     background: rgba(54, 53, 52, 1);
     border-radius: 30px 0 0 30px;
     padding: 60px 60px 60px 30px;
@@ -274,6 +308,18 @@ header {
         padding-bottom: 36px;
         color: rgba(253, 234, 220, 1);
 
+    }
+
+    .basket-cards {
+        width: 100%;
+        min-height: 14dvh;
+        max-height: 420px;
+        padding-right: 10px;
+        overflow-y: auto;
+
+        --sb-track-color: rgba(54, 53, 52, 1);
+        --sb-thumb-color: rgba(231, 195, 173, 1);
+        --sb-size: 10px;
     }
 
     .basket-item {
@@ -299,6 +345,23 @@ header {
             flex-direction: column;
             justify-content: space-between;
             align-items: flex-start;
+
+            img {
+                width: 16px;
+                height: 16px;
+                color: rgba(54, 53, 52, 1);
+            }
+
+            .amount {
+                display: flex;
+                flex-direction: row;
+                align-items: baseline;
+                cursor: pointer;
+                font-size: 24px;
+                font-weight: 600;
+                line-height: 120%;
+                gap: 8px;
+            }
         }
 
         .price {
@@ -363,7 +426,7 @@ header {
         }
         
         .underline {
-            border-top: 3px solid rgba(255, 255, 255, 1);
+            border-bottom: 3px solid rgba(255, 255, 255, 1);
         }
 
         .total {
@@ -371,12 +434,11 @@ header {
             font-size: 24px;
             font-weight: bold;
             line-height: 120%;
-            text-align: left;
         }
     }
 
     .buyNow-btn {
-        width: 310px;
+        width: 340px;
         height: 64px;
         padding: 13px 37px;
         border-radius: 60px;

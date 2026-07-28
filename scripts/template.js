@@ -21,7 +21,8 @@ function createMenuCard(i, j) {
             </div>
             <div class="dishes-price">
                 <h3>${formatPrice(menu[i].dishes[j].price)}</h3>
-                <button id="addToBasket" class="add-to-basket" onclick="addToBasket(${i}, ${j})">Add to basket</button>
+                <button id="addToBasket${i}${j}" class="add-to-basket" onclick="addToBasket(${i}, ${j}, this)">Add to basket
+                </button>
             </div>
         </div>
     `;
@@ -42,29 +43,36 @@ function createBasket() {
                 <tr>
                     <td colspan="2" class="underline"></td>
                 </tr>
-                <tr class="total">
-                    <th>Total</th>
-                    <td id="total">0,00 €</td>
+                <tr>
+                    <th class="total">Total</th>
+                    <td class="total" id="total">0,00 €</td>
                 </tr>
             </table>
             <button class="buyNow-btn">Buy Now</button>
     `;
 }
 // Single Basket Item
-function createBasketItem(dish, i) {
+function createBasketItem(i, basketDish, priceOneDish) {
+    console.log(basketDish);
+    console.log(basketDish.dish);
+    
     return /*html*/`
         
         <div class="basket-item">
             <div class="order">
-                <h4>${dish.name}</h4>
-                <p>-</p>
+                <h4>${basketDish.dish.name}</h4>
+                <div class="amount">
+                    <img src="./assets/icons/minus.png" alt="" onclick="decreaseAmount(${i})">
+                    <span id="basketAmount${i}">&nbsp;${basketDish.amount}&nbsp;</span>
+                    <img src="./assets/icons/plus.png" onclick="increaseAmount(${i})">
+                </div>
             </div>
             <div class="price">
                 <div class="trash">
                     <img src="./assets/icons/delete.png" alt="Mülltonne">
                     <img id="deleteDish" src="./assets/icons/delete_hover.png" onclick="deleteDish(${i})" alt="Mülltonne">
                 </div>
-                <p>${formatPrice(dish.price)}</p>
+                <p id="priceOneDish${i}">${priceOneDish}</p>
             </div>
         </div>
         
