@@ -21,8 +21,7 @@ function createMenuCard(i, j) {
             </div>
             <div class="dishes-price">
                 <h3>${formatPrice(menu[i].dishes[j].price)}</h3>
-                <button id="addToBasket${i}${j}" class="add-to-basket" onclick="addToBasket(${i}, ${j}, this)">Add to basket
-                </button>
+                <button id="addToBasket${i}${j}" class="add-to-basket" onclick="addToBasket(${i}, ${j}, this)">Add to basket</button>
             </div>
         </div>
     `;
@@ -53,11 +52,7 @@ function createBasket() {
 }
 // Single Basket Item
 function createBasketItem(i, basketDish, priceOneDish) {
-    console.log(basketDish);
-    console.log(basketDish.dish);
-    
     return /*html*/`
-        
         <div class="basket-item">
             <div class="order">
                 <h4>${basketDish.dish.name}</h4>
@@ -75,6 +70,13 @@ function createBasketItem(i, basketDish, priceOneDish) {
                 <p id="priceOneDish${i}">${priceOneDish}</p>
             </div>
         </div>
-        
+    `;
+}
+
+function emptyBasketTemplate() {
+    return /*html*/`
+        <p>Nothing here yet.
+            Go ahead and choose something delicious!</p>
+        <img src="./assets/img/basket.png" alt="empty Basket">
     `;
 }

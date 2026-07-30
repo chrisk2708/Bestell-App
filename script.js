@@ -1,6 +1,5 @@
 let basket = [];
 const delivery = 4.99;
-const renderMenuCardsRef = document.getElementById("menuWrapper");
 init();
 function init() {    
     getFromLocalStorage();
@@ -14,8 +13,6 @@ function getFromLocalStorage() {
 
     if (myMenu != null) {
         menu = myMenu;
-    } else {
-        alert("Keine Daten vorhanden !");
     }
 }
 
@@ -39,24 +36,21 @@ function renderMenuCards(i) {
     for (let j = 0; j < menu[i].dishes.length; j++) {
         dish += createMenuCard(i, j);
     }
+    saveToLocalStorage();
     return dish;
 }
 
-function addToBasket(i, j, btn) {
+function addToBasket(i, j) {
     const dish = menu[i].dishes[j];
-    let basketDish = basket.find(item => item.dish.name === dish.name);
     let basketDishIndex = basket.findIndex(item => item.dish.name === dish.name);
-    console.log("btn: " + btn);
+    const btn = document.getElementById(`addToBasket${i}${j}`);
     
-    console.log(basketDishIndex);
-    if (basketDish) {
-        basketDish.amount++;
+    if (basketDishIndex !== -1 ) {
+        basket[basketDishIndex].amount++;
         calculateBasket();
-        renderNewValues(basketDishIndex, basketDish, btn);
-        console.log(basketDish);
+        renderNewValues(basketDishIndex);
     } else {
-        basket.push({dish, amount: 1});
-        console.log(basket);
+        basket.push({dish, amount: 1, menuIndex: i, dishesIndex: j});
         
         btn.innerText = `Added ${basket[basket.length - 1].amount}`;
         btn.classList.add("add-to-basket-btn");
@@ -70,12 +64,20 @@ function renderBasket() {
     let basketRef = document.getElementById("basketCards");
     basketRef.innerHTML = "";
 
+    if (basket.length === 0) {
+        basketRef.innerHTML = emptyBasketTemplate();
+        basketRef.classList.add("empty_basket");
+        basketTableRef.innerHTML = "";
+
+        return;
+    }
+
     for (let i = 0; i < basket.length; i++) {
-        console.log(basket[i].dish.price);
         const priceOneDish = formatPrice(basket[i].dish.price * basket[i].amount)
         basketRef.innerHTML += createBasketItem(i, basket[i], priceOneDish);
-        
     }
+    basketRef.classList.remove("empty_basket");
+
     basketTableRef.innerHTML = createBasket();
     calculateBasket();
     saveBasket();
@@ -101,7 +103,12 @@ function clearBasket() {
 }
 
 function deleteDish (i) {
+    const m = basket[i].menuIndex;
+    const j = basket[i].dishesIndex;
+    const btn = document.getElementById(`addToBasket${m}${j}`);
     basket.splice(i, 1)
+    btn.textContent = "Add to basket";
+    btn.classList.remove("add-to-basket-btn");
 
     saveBasket();
     renderBasket();
@@ -112,29 +119,33 @@ function increaseAmount(index) {
 
     saveBasket();
     calculateBasket();
-    renderNewValues(index, basket[index]);
+    renderNewValues(index);
 }
 
 function decreaseAmount(index) {
     basket[index].amount--;
-
     if (basket[index].amount === 0) {
         deleteDish(index);
     } else {
-        renderNewValues(index, basket[index]);
+        renderNewValues(index);
+        calculateBasket();
     }
 
     saveBasket();
-    calculateBasket();
-    
 }
 
-function renderNewValues(i, basketDish, btn) {
-    console.log("btn: " + btn);
-    const amountRef = document.getElementById(`basketAmount${i}`);
-    const priceRef = document.getElementById(`priceOneDish${i}`);
-    amountRef.innerText = basketDish.amount;
-    priceRef.innerText = formatPrice(basketDish.dish.price * basketDish.amount);
-    btn.innerText = `Added ${basket[i].amount}`;
+function renderNewValues(basketIndex) {
+    const i = basket[basketIndex].menuIndex;
+    const j = basket[basketIndex].dishesIndex;
+    const btn = document.getElementById(`addToBasket${i}${j}`);
+    const amountRef = document.getElementById(`basketAmount${basketIndex}`);
+    const priceRef = document.getElementById(`priceOneDish${basketIndex}`);
+    amountRef.innerText = basket[basketIndex].amount;
+    priceRef.innerText = formatPrice(basket[basketIndex].dish.price * basket[basketIndex].amount);
+    if (basket[basketIndex].amount > 0) {
+        btn.innerText = `Added ${basket[basketIndex].amount}`;
+    } else {
+        btn.textContent = "Add to basket";
+    }
 }
 // init()
