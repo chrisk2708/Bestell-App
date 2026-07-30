@@ -1,7 +1,9 @@
 let basket = [];
 const delivery = 4.99;
+const dialogRef = document.getElementById("confirmOrderDialog");
 init();
-function init() {    
+
+function init() {
     getFromLocalStorage();
     renderMenuCategory();
     loadBasket();
@@ -42,21 +44,23 @@ function renderMenuCards(i) {
 
 function addToBasket(i, j) {
     const dish = menu[i].dishes[j];
-    let basketDishIndex = basket.findIndex(item => item.dish.name === dish.name);
+    let basketDishIndex = basket.findIndex(
+        (item) => item.dish.name === dish.name,
+    );
     const btn = document.getElementById(`addToBasket${i}${j}`);
-    
-    if (basketDishIndex !== -1 ) {
+
+    if (basketDishIndex !== -1) {
         basket[basketDishIndex].amount++;
         calculateBasket();
         renderNewValues(basketDishIndex);
     } else {
-        basket.push({dish, amount: 1, menuIndex: i, dishesIndex: j});
-        
+        basket.push({ dish, amount: 1, menuIndex: i, dishesIndex: j });
+
         btn.innerText = `Added ${basket[basket.length - 1].amount}`;
         btn.classList.add("add-to-basket-btn");
         renderBasket();
     }
-        saveBasket();
+    saveBasket();
 }
 
 function renderBasket() {
@@ -73,7 +77,9 @@ function renderBasket() {
     }
 
     for (let i = 0; i < basket.length; i++) {
-        const priceOneDish = formatPrice(basket[i].dish.price * basket[i].amount)
+        const priceOneDish = formatPrice(
+            basket[i].dish.price * basket[i].amount,
+        );
         basketRef.innerHTML += createBasketItem(i, basket[i], priceOneDish);
     }
     basketRef.classList.remove("empty_basket");
@@ -102,11 +108,11 @@ function clearBasket() {
     renderBasket();
 }
 
-function deleteDish (i) {
+function deleteDish(i) {
     const m = basket[i].menuIndex;
     const j = basket[i].dishesIndex;
     const btn = document.getElementById(`addToBasket${m}${j}`);
-    basket.splice(i, 1)
+    basket.splice(i, 1);
     btn.textContent = "Add to basket";
     btn.classList.remove("add-to-basket-btn");
 
@@ -141,11 +147,28 @@ function renderNewValues(basketIndex) {
     const amountRef = document.getElementById(`basketAmount${basketIndex}`);
     const priceRef = document.getElementById(`priceOneDish${basketIndex}`);
     amountRef.innerText = basket[basketIndex].amount;
-    priceRef.innerText = formatPrice(basket[basketIndex].dish.price * basket[basketIndex].amount);
+    priceRef.innerText = formatPrice(
+        basket[basketIndex].dish.price * basket[basketIndex].amount,
+    );
     if (basket[basketIndex].amount > 0) {
         btn.innerText = `Added ${basket[basketIndex].amount}`;
     } else {
         btn.textContent = "Add to basket";
     }
 }
-// init()
+
+function confirmDialogOpen() {
+    dialogRef.showModal();
+
+    setTimeout(() => {
+        dialogRef.classList.add('opened');
+        setTimeout(() => {
+            confirmDialogClose();
+        }, 4000);
+    });
+}
+
+function confirmDialogClose() {
+    dialogRef.close();
+    dialogRef.classList.remove("opened");
+}

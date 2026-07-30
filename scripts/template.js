@@ -47,7 +47,7 @@ function createBasket() {
                     <td class="total" id="total">0,00 €</td>
                 </tr>
             </table>
-            <button class="buyNow-btn">Buy Now</button>
+            <button class="buyNow-btn" onclick="confirmDialogOpen()">Buy Now</button>
     `;
 }
 // Single Basket Item

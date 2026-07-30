@@ -59,6 +59,16 @@
                 </div>
             </section>
         </section>
+        <dialog id="confirmOrderDialog" onclose="confirmDialogClose()">
+            <div id="dialogContent" class="dialog-content">
+                <button class="close-dialog-btn" onclick="confirmDialogClose()">&#10006;</button>
+                <img class="order-icon" src="./assets/icons/confirm_icon.png" alt="Car Icon">
+                <div>
+                    <p class="dialog-text-confirmed">Order confirmed !</p>
+                    <p class="dialog-text-onWay">Your food is on the way !</p>
+                </div>
+            </div>
+        </dialog>
     </main>
 
     <footer>
