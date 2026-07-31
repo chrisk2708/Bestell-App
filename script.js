@@ -103,7 +103,7 @@ function loadBasket() {
 
 function clearBasket() {
     basket = [];
-    localStorage.removeItem("basket");
+    localStorage.removeItem("BurgerHouseBasket");
 
     renderBasket();
 }
@@ -171,4 +171,11 @@ function confirmDialogOpen() {
 function confirmDialogClose() {
     dialogRef.close();
     dialogRef.classList.remove("opened");
+    clearBasket();
+    location.reload();
+}
+
+function showBasket() {
+    const cart = document.getElementById("basketWrapper");
+    cart.classList.toggle("active");
 }

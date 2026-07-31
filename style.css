@@ -53,28 +53,28 @@ header {
 
     .hero {
         display: flex;
-        height: 508px;
+        height: clamp(240px, calc(0px + 40vw), 510px);
         width: 100%;
         max-width: 1440px;
         object-fit: cover;
         background-image: url("./assets/img/hero_1.jpeg");
-        background-position: 0 80%;
+        background-position: 45% 80%;
         background-repeat: no-repeat;
         background-size: cover;
         top: -59px;
         z-index: -1;
 
         .img {
-            width: 1440px;
-            height: 508px;
+            width: 100%;
+            height: 100%;
         }
     }
 
     .burger-logo {
         display: flex;
         align-items: center;
-        width: 200px;
-        height: 200px;
+        width: clamp(100px, calc(35.897px + 21.368vw), 200px);
+        height: clamp(100px, calc(35.897px + 21.368vw), 200px);
         border-radius: 50%;
         border: 13px solid rgba(253, 234, 220, 1);
         left: 50%;
@@ -94,7 +94,7 @@ header {
     .headline-span {
         color: rgba(231, 108, 31, 1);
         font-family: "Palanquin Dark";
-        font-size: 48px;
+        font-size: clamp(2.500rem, calc(2.368rem + 0.702vw), 3.000rem);
         font-weight: 700;
         line-height: 120%;
     }
@@ -102,7 +102,7 @@ header {
     h1 {
         color: rgba(54, 53, 52, 1);
         font-family: "Palanquin Dark";
-        font-size: 48px;
+        font-size: clamp(2.500rem, calc(2.368rem + 0.702vw), 3.000rem);
         font-weight: 700;
         line-height: 120%;
     }
@@ -122,8 +122,10 @@ header {
 }
 
 .sub-headline {
+    display: flex;
+    text-align: center;
     font-weight: 700;
-    font-size: 24px;
+    font-size: clamp(1.375rem, calc(1.342rem + 0.175vw), 1.500rem);
     line-height: 120%;
     padding-bottom: 80px;
 }
@@ -133,7 +135,6 @@ header {
     flex-direction: row;
     flex-grow: 1;
     width: 100%;
-    gap: 2rem;
 }
 
 .menu-wrapper {
@@ -147,6 +148,7 @@ header {
         align-items: center;
         background: rgba(231, 108, 31, 1);
         height: 60px;
+        gap: 30px;
 
         img {
             display: flex;
@@ -157,10 +159,9 @@ header {
             display: flex;
             text-align: end;
             font-weight: 700;
-            font-size: 40px;
+            font-size: clamp(2.000rem, calc(1.868rem + 0.702vw), 2.500rem);
             line-height: 120%;
             color: rgba(255, 255, 255, 1);
-            left: 30px;
         }
 
         span {
@@ -169,23 +170,46 @@ header {
     }
 }
 
+.category::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% - 1px);
+    width: 100vw;
+    background: rgba(231, 108, 31, 1);
+}
+
+.category::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% - 1px);
+    width: 100vw;
+    background: rgba(231, 108, 31, 1);
+    transform: translateX(0);
+}
+
 .card-wrapper {
     display: flex;
     flex-direction: column;
+    width: clamp(300px, calc(155.263px + 48.246vw), 1440px);
     padding: 30px 0 60px 120px;
     gap: 16px;
 
     .menu-card {
         display: flex;
         flex-direction: row;
-        justify-content: space-between;
+        justify-content: flex-start;
+        object-fit: cover;
         width: 100%;
         max-width: 720px;
         height: 140px;
         padding: 10px;
         border-radius: 12px;
         background: rgba(253, 234, 220, 1);
-        gap: 56px;
+        gap: clamp(8px, calc(-4.632px + 4.211vw), 56px);
     }
 
     .dishes-description {
@@ -195,7 +219,7 @@ header {
         width: 350px;
 
         h3 {
-            font-size: 24px;
+            font-size: 1.5rem;
             font-weight: 600;
             line-height: 100%;
             padding-bottom: 8px;
@@ -203,7 +227,7 @@ header {
         }
 
         p {
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 500;
             line-height: 120%;
             color: rgba(54, 53, 52, 1);
@@ -219,7 +243,7 @@ header {
         height: 107px;
 
         h3 {
-            font-size: 24px;
+            font-size: 1.5rem;
             font-weight: 600;
             line-height: 120%;
             color: rgba(54, 53, 52, 1);
@@ -229,7 +253,7 @@ header {
             background: rgba(255, 255, 255, 1);
             color: rgba(54, 53, 52, 1);
             font-family: "Palanquin";
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 600;
             line-height: 120%;
             border: none;
@@ -286,7 +310,7 @@ header {
     max-height: 100dvh;
     background: rgba(54, 53, 52, 1);
     border-radius: 30px 0 0 30px;
-    padding: 60px 60px 60px 30px;
+    padding: 30px;
     position: sticky;
     top: 0;
 
@@ -295,8 +319,19 @@ header {
         height: 128px;
     }
 
+    .close-basket-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-self: flex-end;
+        width: 24px;
+        height: 24px;
+        color: rgba(253, 234, 220, 1);
+        background-color: transparent;
+    }
+
     h3 {
-        font-size: 32px;
+        font-size: 2rem;
         font-weight: 700;
         line-height: 120%;
         text-align: center;
@@ -332,7 +367,7 @@ header {
         }
 
         h3 {
-            font-size: 32px;
+            font-size: 2rem;
             font-weight: 700;
             line-height: 120%;
             text-align: center;
@@ -341,7 +376,7 @@ header {
         }
 
         p {
-            font-size: 22px;
+            font-size: 1.375rem;
             font-weight: 700;
             line-height: 120%;
             text-align: center;
@@ -361,9 +396,8 @@ header {
         padding: 20px;
         margin-bottom: 10px;
 
-        h4,
-        p {
-            font-size: 22px;
+        h4, p {
+            font-size: 1.375rem;
             font-weight: 700;
             line-height: 120%;
         }
@@ -385,7 +419,7 @@ header {
                 flex-direction: row;
                 align-items: baseline;
                 cursor: pointer;
-                font-size: 24px;
+                font-size: 1.5rem;
                 font-weight: 600;
                 line-height: 120%;
                 gap: 8px;
@@ -423,9 +457,6 @@ header {
     }
 
     .costs {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
         padding-top: 36px;
         width: 100%;
         height: auto;
@@ -433,21 +464,19 @@ header {
 
         th {
             color: rgba(255, 255, 255, 1);
-            font-size: 20px;
+            font-size: 1.25rem;
             font-weight: 600;
             line-height: 120%;
             text-align: left;
-            width: 170px;
             padding: 4px 0 4px 0;
         }
 
         td {
             color: rgba(255, 255, 255, 1);
-            font-size: 20px;
+            font-size: 1.25rem;
             font-weight: 600;
             line-height: 120%;
             text-align: right;
-            width: 170px;
             padding: 4px 0 4px 0;
         }
 
@@ -457,21 +486,21 @@ header {
 
         .total {
             color: rgba(255, 255, 255, 1);
-            font-size: 24px;
+            font-size: 1.5rem;
             font-weight: bold;
             line-height: 120%;
         }
     }
 
     .buyNow-btn {
-        width: 340px;
+        width: 360px;
         height: 64px;
         padding: 13px 37px;
         border-radius: 60px;
         color: rgba(251, 251, 251, 1);
         background: rgba(231, 108, 31, 1);
         font-weight: 700;
-        font-size: 32px;
+        font-size: clamp(1.500rem, calc(1.368rem + 0.702vw), 2.000rem);
         line-height: 120%;
         margin-top: 30px;
     }
@@ -492,14 +521,14 @@ dialog.opened {
     animation: fadeout 4s ease-out reverse;
 }
 
-    @keyframes fadeout {
-        100% {
-            opacity: 1;
-        }
-        0% {
-            opacity: 0;
-        }
+@keyframes fadeout {
+    100% {
+        opacity: 1;
     }
+    0% {
+        opacity: 0;
+    }
+}
 
 .dialog-content {
     display: flex;
@@ -525,13 +554,13 @@ dialog.opened {
     }
 
     .dialog-text-confirmed {
-        font-size: 40px;
+        font-size: clamp(2.250rem, calc(2.184rem + 0.351vw), 2.500rem);
         font-weight: 700;
         line-height: 120%;
     }
 
     .dialog-text-onWay {
-        font-size: 29px;
+        font-size: clamp(1.500rem, calc(1.418rem + 0.439vw), 1.813rem);
         font-weight: 700;
         line-height: 120%;
     }
@@ -552,13 +581,21 @@ footer {
     color: rgba(255, 255, 255, 1);
     background: rgba(231, 108, 31, 1);
     font-weight: 400;
-    font-size: 18px;
+    font-size: 1.425rem;
     line-height: 120%;
     gap: 72px;
     padding: 32px 0;
+    margin-top: 30px;
+    bottom: 7dvh;
 
     a {
         color: rgba(255, 255, 255, 1);
         text-decoration: none;
+    }
+
+    div {
+        display: flex;
+        flex-direction: row;
+        gap: 64px;
     }
 }

@@ -1,80 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles/fonts.css">
-    <link rel="stylesheet" href="./styles/standard.css">
-    <link rel="stylesheet" href="./styles/basket.css">
-    <link rel="stylesheet" href="./styles/assets.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="./assets/icons/favicon.png" type="image/x-icon">
-    <title>Bestell-App</title>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./styles/fonts.css" />
+        <link rel="stylesheet" href="./styles/standard.css" />
+        <link rel="stylesheet" href="./styles/basket.css" />
+        <link rel="stylesheet" href="./styles/assets.css" />
+        <link rel="stylesheet" href="./styles/nav.css" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="./styles/mediaqueuries.css" />
+        <link
+            rel="shortcut icon"
+            href="./assets/icons/favicon.png"
+            type="image/x-icon"
+        />
+        <title>Bestell-App</title>
 
-    <script defer src="./scripts/db.js"></script>
-    <script defer src="./scripts/functions.js"></script>
-    <script defer src="./scripts/template.js"></script>
-    <script defer src="./script.js"></script>
-</head>
-<body>
-    <header>
-        <section class="header">
-            <div class="header-logo">
-                <img class="dining-logo" src="./assets/icons/takeout_dining_2.png" alt="Bestell-App Logo">
-                <img class="bestell-app" src="./assets/icons/Bestell APP.png" alt="Bestell-App Logo">
-            </div>
-            <div class="header-menu">
-                <img class="burger-menu" onclick="" src="./assets/icons/menu.png" alt="Burger Menu">
-            </div>
-        </section>
-    </header>
-    <main class="main-content">
-        <section class="head-content">
-            <article class="hero">
-                <!-- <img class="hero-bg" src="./assets/img/hero_1.jpeg" alt="Homepage Banner"> -->
-                <img class="burger-logo" src="./assets/img/burger-logo.png" alt="Burger Logo">
-            </article>
-            <article class="headline-wrapper">
-                <h1><span class="headline-span">Burger</span>House</h1>
-                <div class="rating-field">
-                    <img src="./assets/icons/star.svg" alt="Stern" />
-                    <p class="avg-rating" id="avg-rating"><strong>4,1</strong></p>
-                    <p class="sum-rating" id="sum-rating">(317)</p>
+        <script defer src="./scripts/db.js"></script>
+        <script defer src="./scripts/functions.js"></script>
+        <script defer src="./scripts/template.js"></script>
+        <script defer src="./script.js"></script>
+    </head>
+    <body>
+        <header>
+            <section class="header" id="header">
+                <div class="header-logo">
+                    <img
+                        class="dining-logo"
+                        src="./assets/icons/takeout_dining_2.png"
+                        alt="Bestell-App Logo"
+                    />
+                    <img
+                        class="bestell-app"
+                        src="./assets/icons/Bestell APP.png"
+                        alt="Bestell-App Logo"
+                    />
                 </div>
-            </article>
+                <div class="header-menu">
+                    <img
+                        class="burger-menu"
+                        onclick=""
+                        src="./assets/icons/menu.png"
+                        alt="Burger Menu"
+                    />
+                </div>
+            </section>
+            <nav class="mobile-nav">
+            <ul>
+                <li><a href="#header"><img src="./assets/icons/home_default.png" alt=""></a></li>
+                <li><a href="#profile"><img src="./assets/icons/user_profile_default.png" alt=""></a></li>
+                <li><a href="#menuWrapper"><img src="./assets/icons/menu_default.png" alt=""></a></li>
+                <li><a href="#cart"><img src="./assets/icons/basket_default.png" alt="" onclick="showBasket()"></a></li>
+            </ul>
+        </nav>
+        </header>
+        <main class="main-content">
+            <section class="head-content">
+                <article class="hero">
+                    <!-- <img class="hero-bg" src="./assets/img/hero_1.jpeg" alt="Homepage Banner"> -->
+                    <img
+                        class="burger-logo"
+                        src="./assets/img/burger-logo.png"
+                        alt="Burger Logo"
+                    />
+                </article>
+                <article class="headline-wrapper">
+                    <h1><span class="headline-span">Burger</span>House</h1>
+                    <div class="rating-field">
+                        <img src="./assets/icons/star.svg" alt="Stern" />
+                        <p class="avg-rating" id="avg-rating">
+                            <strong>4,1</strong>
+                        </p>
+                        <p class="sum-rating" id="sum-rating">(317)</p>
+                    </div>
+                </article>
                 <div class="sub-headline">
-                    <p>The best of Burgers, Pizza, and Greens, all in one great place.</p>
+                    <p>
+                        The best of Burgers, Pizza, and Greens, all in one great
+                        place.
+                    </p>
                 </div>
-        </section>
-        <section id="contentWrapper" class="content-wrapper">
-            <section id="menuWrapper" class="menu-wrapper">
-                
             </section>
+            <section id="contentWrapper" class="content-wrapper">
+                <section id="menuWrapper" class="menu-wrapper"></section>
 
-            <section id="basketWrapper" class="basket-wrapper">
-                <div id="basket" class="basket">
-                    <h3>Your Basket</h3>
-                    <div id="basketCards" class="basket-cards"></div>
-                    <div id="basketTable" class="confirm-order"></div>
-                </div>
+                <section id="basketWrapper" class="basket-wrapper">
+                    <div id="basket" class="basket">
+                        <button class="close-basket-btn" onclick="showBasket()">&#10006;</button>
+                        <h3>Your Basket</h3>
+                        <div id="basketCards" class="basket-cards"></div>
+                        <div id="basketTable" class="confirm-order"></div>
+                    </div>
+                </section>
             </section>
-        </section>
-        <dialog id="confirmOrderDialog" onclose="confirmDialogClose()">
-            <div id="dialogContent" class="dialog-content">
-                <button class="close-dialog-btn" onclick="confirmDialogClose()">&#10006;</button>
-                <img class="order-icon" src="./assets/icons/confirm_icon.png" alt="Car Icon">
-                <div>
-                    <p class="dialog-text-confirmed">Order confirmed !</p>
-                    <p class="dialog-text-onWay">Your food is on the way !</p>
+            <dialog id="confirmOrderDialog" onclose="confirmDialogClose()">
+                <div id="dialogContent" class="dialog-content">
+                    <button
+                        class="close-dialog-btn"
+                        onclick="confirmDialogClose()">&#10006;
+                    </button>
+                    <img
+                        class="order-icon"
+                        src="./assets/icons/confirm_icon.png"
+                        alt="Car Icon"
+                    />
+                    <div>
+                        <p class="dialog-text-confirmed">Order confirmed !</p>
+                        <p class="dialog-text-onWay">
+                            Your food is on the way !
+                        </p>
+                    </div>
                 </div>
+            </dialog>
+        </main>
+
+        <footer>
+            <div><p>&copy; 2025 BurgerHouse</p></div>
+            <div>
+                <div><a href="">Imprint</a></div>
+                <div><a href="">Cookie Preferences</a></div>
             </div>
-        </dialog>
-    </main>
-
-    <footer>
-        <div><p>&copy; 2025 BurgerHouse</p></div>
-        <div><a href="http://">Imprint</a></div>
-        <div><a href="http://">Cookie Preferences</a></div>
-    </footer>
-</body>
+        </footer>
+    </body>
 </html>

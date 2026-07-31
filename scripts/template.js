@@ -14,7 +14,7 @@ function createCategory(i, dishes) {
 function createMenuCard(i, j) {
     return /*html*/ `
         <div id="menuCard${i}${j}" class="menu-card">
-            <div><img src="./assets/img/${menu[i].dishes[j].fileName}" alt="${menu[i].dishes[j].fileName}"></div>
+            <div class="menu-pic"><img src="./assets/img/${menu[i].dishes[j].fileName}" alt="${menu[i].dishes[j].fileName}"></div>
             <div class="dishes-description">
                 <h3>${menu[i].dishes[j].name}</h3>
                 <p>${menu[i].dishes[j].description}</p>
@@ -57,9 +57,9 @@ function createBasketItem(i, basketDish, priceOneDish) {
             <div class="order">
                 <h4>${basketDish.dish.name}</h4>
                 <div class="amount">
-                    <img src="./assets/icons/minus.png" alt="" onclick="decreaseAmount(${i})">
+                    <img src="./assets/icons/minus.png" alt="Minus" onclick="decreaseAmount(${i})">
                     <span id="basketAmount${i}">&nbsp;${basketDish.amount}&nbsp;</span>
-                    <img src="./assets/icons/plus.png" onclick="increaseAmount(${i})">
+                    <img src="./assets/icons/plus.png" alt="Plus" onclick="increaseAmount(${i})">
                 </div>
             </div>
             <div class="price">

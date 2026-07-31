@@ -68,8 +68,8 @@ let menu = [
                 "amount": 0
             },
             {
-                "name": "Quattro Formaggi with Chicken ",
-                "description": "Chicken, Mozzarella, Gorgonzola, Fontina,  Parmigiano Reggiano",
+                "name": "Quattro Formaggi Chicken ",
+                "description": "Chicken, Mozzarella, Gorgonzola, Fontina, Parmigiano Reggiano",
                 "fileName": "Quattro_Formaggi_with_Chicken.png",
                 "price": 15.90,
                 "added": false,
@@ -84,7 +84,7 @@ let menu = [
         "dishes": [
             {
                 "name": "Warm beef arugula salad",
-                "description": "Beef, Arugula, Field salad, Greek feta, Cherry tomatoes, Sun-dried Tomatoes, Balsamic-vinegar dressing",
+                "description": "Beef, Arugula, Field salad, Greek feta, Cherry tomatoes, Sun-dried Tomatoes",
                 "fileName": "Warm_beef_arugula_salad.png",
                 "price": 16.90,
                 "added": false,
@@ -100,7 +100,7 @@ let menu = [
             },
             {
                 "name": "Green Salad with sea food",
-                "description": "Mixed greens, Cherry tomatoes, Red onion, Mussels, Squid rings, Shrimp, Dijon mustard-lemon dressing with dill",
+                "description": "Mixed greens, Cherry tomatoes, Red onion, Mussels, Squid rings, Shrimp",
                 "fileName": "Green_salad_with_sea_food.png",
                 "price": 16.90,
                 "added": false,
@@ -108,7 +108,7 @@ let menu = [
             },
             {
                 "name": "Vegan green salad with tofu",
-                "description": "Green salad, Cherry tomatoes, Cucumber, Baby spinach, Edamame, Radishes, Bittercress, Tofu, Peanuts",
+                "description": "Green salad, Tomatoes, Cucumber, Baby spinach, Edamame, Radishes",
                 "fileName": "Vegan_green_salad_with_tofu.png",
                 "price": 14.90,
                 "added": false,

@@ -8,6 +8,7 @@
 body {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
     width: 100%;
     min-height: 100dvh;
@@ -18,10 +19,14 @@ html, body {
     font-size: 16px;
 }
 
+main {
+    overflow-x: clip;
+}
+
 .main-content {
     display: flex;
     justify-content: center;
-    /* align-items: center; */
+    align-items: center;
     flex-direction: column;
     flex-grow: 1;
     width: 100%;
